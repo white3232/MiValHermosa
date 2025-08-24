@@ -1,0 +1,252 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Para ti mi Val preciosa</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #fce4ec;
+      overflow-y: auto; /* 👉 permite scroll */
+      min-height: 100vh;
+    }
+    .screen {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      text-align: center;
+    }
+    .active {
+      display: flex;
+    }
+    .password-screen {
+      flex-direction: column;
+    }
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 60px);
+      gap: 10px;
+      margin-top: 20px;
+      justify-content: center;
+    }
+    .key {
+      background-color: #f8bbd0;
+      border: none;
+      border-radius: 10px;
+      font-size: 20px;
+      padding: 15px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .key:hover {
+      background-color: #f48fb1;
+    }
+    .input-display {
+      font-size: 24px;
+      margin-top: 20px;
+      letter-spacing: 8px;
+    }
+    /* Fondo con fotos */
+    #photoBackground {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .photo {
+      position: absolute;
+      max-width: 150px;
+      border-radius: 15px;
+      opacity: 0;
+      animation: fadeMove 8s linear forwards;
+    }
+    @keyframes fadeMove {
+      0% { opacity: 0; transform: scale(0.8) rotate(0deg); }
+      20% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { opacity: 0; transform: scale(1.2) rotate(20deg); }
+    }
+    /* Corazones flotando */
+    .heart {
+      position: absolute;
+      color: #e91e63;
+      font-size: 24px;
+      opacity: 0;
+      animation: floatUp 6s linear forwards;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 1; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-200px) scale(1.5); opacity: 0; }
+    }
+    /* Textos románticos flotando */
+    .love-text {
+      position: absolute;
+      color: #f06292;
+      font-size: 20px;
+      font-weight: bold;
+      opacity: 0;
+      animation: floatText 7s linear forwards;
+      white-space: nowrap;
+    }
+    @keyframes floatText {
+      0% { transform: translateY(0) scale(0.8); opacity: 1; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-250px) scale(1.2); opacity: 0; }
+    }
+    /* Carta */
+    .notepad {
+      position: relative;
+      z-index: 2;
+      background-color: #fff0f6;
+      border: 3px solid #f8bbd0;
+      padding: 20px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 800px;
+      text-align: left;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      line-height: 1.6;
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+      margin: 50px auto; /* deja espacio para que se vea scroll */
+    }
+    .notepad h3 {
+      margin-top: 0;
+    }
+  </style>
+</head>
+<body>
+
+<div id="passwordScreen" class="screen password-screen active">
+  <h2>🔒 Enter password</h2>
+  <div class="input-display" id="inputDisplay">••••••</div>
+  <div class="keypad">
+    <button class="key" onclick="enterDigit('1')">1</button>
+    <button class="key" onclick="enterDigit('2')">2</button>
+    <button class="key" onclick="enterDigit('3')">3</button>
+    <button class="key" onclick="enterDigit('4')">4</button>
+    <button class="key" onclick="enterDigit('5')">5</button>
+    <button class="key" onclick="enterDigit('6')">6</button>
+    <button class="key" onclick="enterDigit('7')">7</button>
+    <button class="key" onclick="enterDigit('9')">9</button>
+    <button class="key" onclick="enterDigit('8')">8</button>
+    <div></div>
+    <button class="key" onclick="enterDigit('0')">0</button>
+    <div></div>
+  </div>
+</div>
+
+<div id="notepadScreen" class="screen">
+  <div id="photoBackground"></div> <!-- Fondo dinámico -->
+  <div class="notepad">
+    <h3>📅 24 Agosto 2025 </h3>
+    <h4>💌 Mi Querida Valeria Pauleth </h4>
+    <p> Hola mi amor, me dijiste que hoy ando empalagoso y la cosa es que contigo lo soy todos todos los dias vida mia, y me dieron ganas de escribirte una cartita pero esta vez un poquito mas creativa, no solamente el texto en whatsapp, esta vez quise ponerme un poquito creativo y pues la mejor manera en la que lo soy en es esto, espero pues te guste porque como ya lo sabes, va con mucho amor con mi amor inmenso, ese que no tiene fin vida mia </p> <p> A tu lado aprendí lo que es el amor verdadero, aprendi lo que es amar de verdad lo que es estar completamente para una unica persona con todo el amor el cariño y toda la ilsuion que existe en este mundo mi vida tal vez muchas veces no lo demuestro o lo hago de una manera no tan obvia pero en verdad cada dia que pasa te amo mas y mas, y es que eres tan especial que no puedo evitarlo, eres mi todo, eres esa personita que llego a darle sentido a una parte de mi vida, que me enseño lo lindo que es amar a una persona con todas tus fuerza y con todo el corazon, te has metido en mi de una manera que Diosssss ni yo se como lo hiciste porque es tanto pero tantooooooooo, pero de verdad feliz de eso mi vida enteraaaaaaaaa y me gusta porque en cada lugar que estoy me imagino estando ahi contigo donde vaya te llevo en mi mente y en mi corazon, eres mi pensamiento constante, mi sonrisa diaria y la razon de mi felicidad, de verdad te agradecere toda la vida por tanto, no se si soy el mejor novio o la mejor persona pero cada dia trato de serlo pero para ti mi vida, y unicamente para ti mi amor eres esa etapa en mi vida que algun dia quise tener mi vida, de verdad que este año no me esperaba nada de esto y no sabes lo feliz que soy de haberlo vivido y se que sere mucho mas feliz por todo lo quie viviremos mas adelante vida mia, eres ese sueño en el cual no quiero despertar ese cuento que no quiero que llegue ese final jamas ese cuanto con paginas infinitas y cada una de esas paginas una mas feliz que otra la que sigue mejor y mucho mas feliz que la anterior, eres ese laberinto en el cual estoy perdido y no quiero encontrar la salida, eres ese tunel en el cual estoy y no quiero ver la luz mi amor bello porque estas tu ahi, en verdad no se como expresar todo lo que me haces sentir todo lo que me haces vivir, porque creeme que lo que alcanzo a expresarte no es siquiera ni el 40% de todo mi vida, quiero que nunca dudes de lo importante que eres para mí. Eres mi apoyo, mi inspiración y mi lugar seguro, estoy orgulloso de tenerte en mi vida amorrr orgulloso de la persona que eres y de la que seras mi bebe preshosha, siempre lo estare vida al igual que siempre sere ese admirador que te apoyara siempre y te aplaudira en cada paso que des, y no digo que sere el numero uno porque competencia no tengo, simplemte soy El admirador y amor de mi vida de verdad espero que me perdures no por siempre sino por toda la eternidad mi vidaaaaaa, te confieso que me perdi, me perdio en tus ojos estoy totalmente perdidos y profundamente en ellos, simplemte son los ojos mas preciosos mas bonitos y no voy a decir que he visto porque no, no son los que he visto son los ojos mas hermosos que existen en esta tierra en este universo y en todos lo que úedan existir, son mis ojitos, mis ojitos bonitos, me perdi en esa carita esa carita tona tierna toda linda esa carita de mi niña hermosa de mi bebe preshosha, esa carita que Diosssss no puedo dejar de verla porque cada vez que la veo me pierdo me enamoro mas y mas y mas y mas de ella mi vida, tu sonrisaaaa mi amor esa sonrisa de Diosaassssss esa sonrisa perfecta que cuando lo haces Diosssssss, no existe algo mas esplendoroso mas bello mas especial mas divino mas increible y Hermosoooooooo que esa, esa sonrisita preciosaaaa mi amor, no hay algo que la opaque, si no todo lo contrario ella opaca todo, simplemente es mi sonrisa mi sonrisa de Diosa, eres y siempre seras mi ilsuion mas grande mi unico amor el amor de mi vida la mujer de mis ojos y de mi corazon, tambien la de mis sueños porque aunque ya te tengo aun lo sigues siendo, eres ese codigo en mi vida que hace que mi algoritmo funcione perfectamente y de la mejor manera, eres una mujer una muijer de sueños y spy el mas feliz porque perteneces a mi realidad, nuevamente gracias por ser parte de mi vida y por hacerme tan feliz. Te amo con todo mi ser. </p> <p> No sé cómo explicarlo, pero contigo mi corazón está en paz, eres mi alegría diaria y la razón de tantas sonrisas. Eres mi todo, mi presente y mi futuro. Te amo más de lo que las palabras pueden expresar. </p> <p> Te amo Infinitamente. 💗 </p>
+  </div>
+</div>
+
+<script>
+  const correctPassword = '010125';
+  let input = '';
+
+  function enterDigit(digit) {
+    if (input.length < 6) {
+      input += digit;
+    }
+
+    const display = document.getElementById('inputDisplay');
+    display.textContent = input.padEnd(6, '•');
+
+    if (input.length === 6) {
+      if (input === correctPassword) {
+        document.getElementById('passwordScreen').classList.remove('active');
+        document.getElementById('notepadScreen').classList.add('active');
+        startPhotoAnimation();
+        startHearts();
+        startLoveTexts();
+      } else {
+        alert('Contraseña incorrecta, intenta de nuevo');
+        input = '';
+        display.textContent = '••••••';
+      }
+    }
+  }
+
+  // --- Tus fotos locales ---
+  const photos = [
+    "images/val1.jpg","images/val2.jpg","images/val3.png","images/val4.jpeg","images/val5.jpg",
+    "images/val6.jpg","images/val7.jpg","images/val8.jpg","images/val9.jpg","images/val10.jpg","images/val11.jpg","images/val12.jpg","images/val13.jpg",
+    "images/val14.jpg","images/val15.jpg","images/val16.jpg","images/val17.jpg","images/val18.jpg","images/val19.jpg","images/val20.jpg",
+    "images/val21.jpg","images/val22.jpg","images/val23.jpg","images/val24.jpg","images/val25.jpg","images/val26.jpg","images/val27.jpg","images/val28.jpg",
+    "images/val29.jpg","images/val30.jpg","images/val31.jpg","images/val32.jpg","images/val33.jpg","images/val34.jpg","images/val35.jpg","images/val36.jpg",
+    "images/val37.jpg","images/val38.jpg","images/val39.jpg","images/val40.jpg"
+  ];
+
+  function startPhotoAnimation() {
+    const container = document.getElementById('photoBackground');
+    setInterval(() => {
+      const img = document.createElement('img');
+      img.src = photos[Math.floor(Math.random() * photos.length)];
+      img.className = 'photo';
+      img.style.top = Math.random() * window.innerHeight + "px";
+      img.style.left = Math.random() * window.innerWidth + "px";
+      container.appendChild(img);
+
+      setTimeout(() => { img.remove(); }, 8000);
+    }, 1000);
+  }
+
+  // --- Corazones flotando ---
+  function startHearts() {
+    const container = document.getElementById('photoBackground');
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = "❤️";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.top = window.innerHeight + "px";
+      container.appendChild(heart);
+
+      setTimeout(() => { heart.remove(); }, 6000);
+    }, 800);
+  }
+
+  // --- Textos románticos flotando ---
+  const loveMessages = [
+    "Te amo💗",
+    "Te amooo infinitamente💗",
+    "Te amoooo 3 millones💗",
+    "Te amoooo un monton💗",
+    "Te amooooo intensamente demasiado💗",
+    "Te amoooo en todos los universos💗",
+    "Te amoooo muchote💗",
+    "Te amooooo de aqui a la luna💗",
+    "Te amooooo Val💗",
+    "Te amoooo Pauleth💗"
+  ];
+
+  function startLoveTexts() {
+    const container = document.getElementById('photoBackground');
+    setInterval(() => {
+      const text = document.createElement('div');
+      text.className = 'love-text';
+      text.textContent = loveMessages[Math.floor(Math.random() * loveMessages.length)];
+      text.style.left = Math.random() * window.innerWidth + "px";
+      text.style.top = window.innerHeight + "px";
+      container.appendChild(text);
+
+      setTimeout(() => { text.remove(); }, 7000);
+    }, 2000); // cada 2s aparece un texto
+  }
+</script>
+
+</body>
+</html>
